@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Puisi & Biografi</title>
+    <style>
+        /* --- CSS: Desain Halaman --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        header p { font-size: 1.1rem; opacity: 0.9; }
+
+        /* Setiap Halaman ( disembunyikan dulu) */
+        .page { display: none; animation: fadeIn 0.5s ease-in-out; padding-bottom: 50px; }
+        .page.active { display: block; }
+
+        .container {
+            max-width: 800px;
+            margin: -30px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            border-left: 6px solid #e74c3c;
+            padding-left: 15px;
+            margin-bottom: 20px;
+            font-size: 1.7rem;
+        }
+
+        h3 { color: #2980b9; margin: 25px 0 10px; }
+        p { margin-bottom: 15px; text-align: justify; }
+        ul { margin-left: 20px; margin-bottom: 20px; }
+        li { margin-bottom: 8px; }
+
+        /* Kotak Puisi */
+        .puisi-box {
+            background: #fff9e6;
+            border-left: 5px solid #f1c40f;
+            padding: 25px;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        /* Tombol Navigasi */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+        .btn:active { transform: scale(0.98); }
+        .btn-sm { padding: 10px 18px; font-size: 0.9rem; }
+        
+        .btn-home { background: #2c3e50; }
+        .btn-def { background: #27ae60; }
+        .btn-unsur { background: #e67e22; }
+        .btn-jenis { background: #3498db; }
+        .btn-contoh { background: #9b59b6; }
+        .btn-bio { background: #e74c3c; }
+
+        /* Biodata */
+        .bio-card {
+            text-align: center;
+            background: linear-gradient(to bottom, #fff, #f8f9fa);
+            padding: 40px 30px;
+            border-radius: 20px;
+        }
+
+        /* Bingkai Foto Bulat */
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            padding: 8px;
+            background: linear-gradient(145deg, #3498db, #2ecc71);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .photo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #ddd;
+            border: 3px solid white;
+        }
+
+        .photo-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bio-table {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            border-collapse: collapse;
+        }
+
+        .bio-table tr { border-bottom: 1px dashed #ccc; }
+        .bio-table td { padding: 14px 10px; }
+        .bio-table td:first-child { font-weight: bold; color: #2c3e50; width: 35%; }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #2c3e50;
+            color: white;
+            margin-top: 50px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .content-box { padding: 25px; }
+            .nav-buttons { flex-direction: column; }
+            .btn { width: 100%; }
+            .photo-frame { width: 160px; height: 160px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>📚 Materi Puisi</h1>
+        <p>Belajar Bahasa Indonesia</p>
+    </header>
+
+    <!-- ================= HALAMAN 1: MENU UTAMA ================= -->
+    <div id="page-menu" class="page active">
+        <div class="container">
+            <div class="content-box">
+                <h2 style="text-align:center; border:none;">Pilih Materi</h2>
+                <p style="text-align:center;">Klik tombol di bawah untuk menuju materi yang inginkan.</p>
+
+                <div class="nav-buttons" style="flex-direction: column; gap: 12px;">
+                    <button class="btn btn-def" onclick="showPage('page-definisi')">📖 1. Definisi Puisi</button>
+                    <button class="btn btn-unsur" onclick="showPage('page-unsur')">🏗️ 2. Unsur Pembangun</button>
+                    <button class="btn btn-jenis" onclick="showPage('page-jenis')">📂 3. Jenis-jenis Puisi</button>
+                    <button class="btn btn-contoh" onclick="showPage('page-contoh')">✍️ 4. Contoh & Analisis</button>
+                    <button class="btn btn-bio" onclick="showPage('page-biografi')">👤 5. Biodata Penulis</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= HALAMAN 2: DEFINISI ================= -->
+    <div id="page-definisi" class="page">
+        <div class="container">
+            <div class="content-box">
+                <h2>1. Apa itu Puisi?</h2>
+                <p><strong>Puisi</strong> adalah karya sastra yang lahir dari pemikiran penyair yang diungkapkan dengan bahasa yang padat, indah, dan memiliki nada irama serta ritme.</p>
+                <p>Berbeda dengan prosa, puisi biasanya tertulis dalam bentuk bait dan baris. Ciri khas utama puisi adalah penggunaan <em>bahasa figuratif</em> seperti metafora, simile, dan personifikasi.</p>
+                <h3>Ciri-Ciri Utama Puisi</h3>
+                <ul>
+                    <li>Bahasa yang padat dan bermakna konotatif</li>
+                    <li>Adanya rima dan irama</li>
+                    <li>Menggunakan majas/bahasa kiasan</li>
+                    <li>Memiliki nada dan sikap penyair</li>
+                </ul>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-home btn-sm" onclick="showPage('page-menu')">🏠 Menu</button>
+                <button class="btn btn-def btn-sm" onclick="showPage('page-definisi')">📖 Definisi</button>
+                <button class="btn btn-unsur btn-sm" onclick="showPage('page-unsur')">🏗️ Unsur →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= HALAMAN 3: UNSUR ================= -->
+    <div id="page-unsur" class="page">
+        <div class="container">
+            <div class="content-box">
+                <h2>2. Unsur Pembangun Puisi</h2>
+                <p>Untuk memahami puisi secara mendalam, kita perlu memahami unsur-unsur yang membangunnya:</p>
+                <h3>Unsur Intrinsik (Dalam)</h3>
+                <ul>
+                    <li><strong>Diksi:</strong> Pilihan kata yang digunakan penyair.</li>
+                    <li><strong>Imaji:</strong> Kata-kata yang menghasilkan gambaran indera.</li>
+                    <li><strong>Versifikasi:</strong> Meliputi rima, irama, dan bait.</li>
+                    <li><strong>Bahasa Figuratif:</strong> Metafora, simile, personifikasi.</li>
+                </ul>
+                <h3>Unsur Ekstrinsik (Luar)</h3>
+                <p>Latar belakang penyair, nilai-nilai sosial, budaya, dan masa lahirnya.</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-home btn-sm" onclick="showPage('page-menu')">🏠 Menu</button>
+                <button class="btn btn-def btn-sm" onclick="showPage('page-definisi')">← Definisi</button>
+                <button class="btn btn-jenis btn-sm" onclick="showPage('page-jenis')">📂 Jenis →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= HALAMAN 4: JENIS ================= -->
+    <div id="page-jenis" class="page">
+        <div class="container">
+            <div class="content-box">
+                <h2>3. Jenis-Jenis Puisi</h2>
+                <p>Puisi dapat dibedakan berdasarkan beberapa hal:</p>
+                <h3>Menurut Isi</h3>
+                <ul>
+                    <li><strong>Lirik:</strong> Puisi yang mengungkapkan perasaan/emosi penyair.</li>
+                    <li><strong>Epik:</strong> Puisi naratif tentang kepahlawanan.</li>
+                    <li><strong>Dramatik:</strong> Puisi yang dimainkan (teater).</li>
+                </ul>
+                <h3>Menurut Bentuk</h3>
+                <ul>
+                    <li><strong>Balada:</strong> Puisi naratif yang memiliki alur cerita.</li>
+                    <li><strong>Ode:</strong> Puisi pujian kepada seseorang atau Tuhan.</li>
+                    <li><strong>Himne:</strong> Puisi yang memiliki ritme seperti lagu.</li>
+                    <li><strong>Satire:</strong> Puisi yang mengandung kritikan halus.</li>
+                </ul>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-home btn-sm" onclick="showPage('page-menu')">🏠 Menu</button>
+                <button class="btn btn-unsur btn-sm" onclick="showPage('page-unsur')">← Unsur</button>
+                <button class="btn btn-contoh btn-sm" onclick="showPage('page-contoh')">✍️ Contoh →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= HALAMAN 5: CONTOH ================= -->
+    <div id="page-contoh" class="page">
+        <div class="container">
+            <div class="content-box" style="background: #fffbf0;">
+                <h2>4. Contoh & Analisis Puisi</h2>
+                <div class="puisi-box">
+                    <strong>Judul: "Guru Pahlawanku"</strong><br><br>
+                    Guruku,<br>
+                    Engkau pelita dalam gelap,<br>
+                    Menuntun langkah menuju harapan,<br>
+                   Dengan ilmu dan kesabaran.<br><br>
+
+                   Setiap hari engkau mengajar,<br>
+                   Tanpa lelah dan tanpa pamrih,<br>
+                   Membimbing kami meraih cita,<br>
+                   Agar masa depan lebih cerah.<br><br>
+
+                   Terima kasih, Guruku,<br>
+                   Atas jasa dan pengorbananmu,<br>
+                   Namamu akan selalu terkenang,<br>
+                   Dalam hati sepanjang waktu.<br><br>
+                    --<br>
+                    </div>
+                    <h3>Analisis:</h3>
+<ul>
+                    <li><strong>Diksi:</strong> "Pelita", "harapan", dan "masa depan cerah" digunakan untuk menggambarkan pentingnya peran guru dalam kehidupan siswa.</li>
+    
+                   <li><strong>Imaji:</strong> Imaji visual terlihat pada ungkapan "pelita dalam gelap" yang membuat pembaca seolah-olah melihat cahaya yang menerangi kegelapan.</li>
+    
+                    <li><strong>Majas:</strong> Menggunakan <em>majas metafora</em> pada kalimat "Engkau pelita dalam gelap" yang mengibaratkan guru sebagai sumber penerang dalam kehidupan.</li>
+    
+                   <li><strong>Pesan:</strong> Kita harus menghormati, menghargai, dan berterima kasih kepada guru atas jasa serta ilmu yang telah diberikan.</li>
+                </ul>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-home btn-sm" onclick="showPage('page-menu')">🏠 Menu</button>
+                <button class="btn btn-jenis btn-sm" onclick="showPage('page-jenis')">← Jenis</button>
+                <button class="btn btn-bio btn-sm" onclick="showPage('page-biografi')">👤 Biodata →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= HALAMAN 6: BIOGRAFI ================= -->
+    <div id="page-biografi" class="page">
+        <div class="container">
+            <div class="content-box">
+                <h2>5. Biodata Penulis</h2>
+                <div class="bio-card">
+                    <!-- BINGKAI FOTO BULAT -->
+                    <div class="photo-frame">
+                        <div class="photo-inner">
+                            <!-- GANTI URL DIBAWAH DENGAN FOTO ASLI KAMU -->
+                            <img src="https://i.ibb.co.com/Mk79Rs2J/IMG-20241118-092754-737.jpg" alt="IMG-20241118-092754-737" border="0"></a> Profil">
+                        </div>
+                    </div>
+                    <h3 style="margin-bottom: 20px;">Identitas Diri</h3>
+                    <table class="bio-table">
+                        <tr><td>Nama Lengkap</td><td>[alfausta novi o.]</td></tr>
+                        <tr><td>Tempat Lahir</td><td>[malang]</td></tr>
+                        <tr><td>Tanggal Lahir</td><td>[06-10-2008]</td></tr>
+                        <tr><td>Jenis Kelamin</td><td>[Laki]</td></tr>
+                        <tr><td>Sekolah</td><td>[smkn 11 malang]</td></tr>
+                        <tr><td>Kelas</td><td>[XI sija]</td></tr>
+                        <tr><td>nomer absen</td><td>[03]</td></tr>
+                        <tr><td>Hobi</td><td>[game,renang]</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-home btn-sm" onclick="showPage('page-menu')">🏠 Menu</button>
+                <button class="btn btn-contoh btn-sm" onclick="showPage('page-contoh')">← Contoh</button>
+                <button class="btn btn-bio btn-sm" onclick="showPage('page-biografi')">👤 Biodata</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 - Materi Puisi & Biografi</p>
+    </footer>
+
+    <!-- JAVASCRIPT: Fungsi Pindah Halaman -->
+    <script>
+        function showPage(pageId) {
+            // Sembunyikan semua halaman
+            var pages = document.querySelectorAll('.page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            
+            // Tampilkan halaman yang dipilih
+            document.getElementById(pageId).classList.add('active');
+            
+            // Gulir ke atas
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>
